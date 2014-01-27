@@ -6,7 +6,7 @@
 
 Name:           PyYAML
 Version:        3.10
-Release:        8%{?dist}
+Release:        11%{?dist}
 Summary:        YAML parser and emitter for Python
 
 Group:          Development/Libraries
@@ -14,13 +14,16 @@ License:        MIT
 URL:            http://pyyaml.org/
 Source0:        http://pyyaml.org/download/pyyaml/%{name}-%{version}.tar.gz
 BuildRoot:      %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
-BuildRequires:  python-devel, python-setuptools, libyaml-devel
+BuildRequires:  python-devel, python-setuptools, libyaml-devel, Cython
 Provides:       python-yaml = %{version}-%{release}
 Provides:       python-yaml%{?_isa} = %{version}-%{release}
 %if 0%{?with_python3}
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 %endif
+
+# http://pyyaml.org/ticket/247
+Patch0: PyYAML-size_t_not_int.patch
 
 %description
 YAML is a data serialization format designed for human readability and
@@ -58,6 +61,10 @@ configuration files to object serialization and persistance.
 %prep
 %setup -q -n %{name}-%{version}
 chmod a-x examples/yaml-highlight/yaml_hl.py
+%patch0 -p1
+pushd ext
+cython _yaml.pyx
+popd
 
 %if 0%{?with_python3}
 rm -rf %{py3dir}
@@ -114,6 +121,15 @@ rm -rf %{buildroot}
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.10-11
+- Mass rebuild 2014-01-24
+
+* Tue Jan  7 2014 John Eckersberg <jeckersb@redhat.com> - 3.10-10
+- Add patch to fix build issue on s390x (bz1048898)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.10-9
+- Mass rebuild 2013-12-27
+
 * Thu Aug  8 2013 John Eckersberg <jeckersb@redhat.com> - 3.10-8
 - Add check section and run test suite
 
