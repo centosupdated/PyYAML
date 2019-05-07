@@ -7,7 +7,7 @@
 
 Name:           PyYAML
 Version:        3.12
-Release:        15%{?dist}
+Release:        16%{?dist}
 Summary:        YAML parser and emitter for Python
 
 Group:          Development/Libraries
@@ -131,6 +131,10 @@ popd
 
 
 %changelog
+* Wed Apr 03 2019 Tomas Orsava <torsava@redhat.com> - 3.12-16
+- Bumping due to problems with modular RPM upgrade path (#1695587)
+- Related: rhbz#1693974
+
 * Tue Oct 09 2018 Lumír Balhar <lbalhar@redhat.com> - 3.12-15
 - Remove unversioned provides
 - Resolves: rhbz#1628242
