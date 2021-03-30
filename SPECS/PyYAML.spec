@@ -2,8 +2,8 @@
 %bcond_with     python2
 
 Name:           PyYAML
-Version:        5.4.1
-Release:        1%{?dist}
+Version:        5.3.1
+Release:        6%{?dist}
 %global uversion %{version}
 Summary:        YAML parser and emitter for Python
 
@@ -72,7 +72,7 @@ Provides:       python%{python3_pkgversion}-PyYAML%{?_isa} = %{version}-%{releas
 
 
 %prep
-%setup -q -n pyyaml-%{uversion}
+%setup -q -n pyyaml-%{version}
 chmod a-x examples/yaml-highlight/yaml_hl.py
 
 # remove pre-generated file
@@ -116,10 +116,6 @@ rm -rf ext/_yaml.c
 
 
 %changelog
-* Tue Mar 23 2021 Tomas Orsava <torsava@redhat.com> - 5.4.1-1
-- Rebase to version 5.4.1 to fix CVE-2020-14343
-- Resolves: rhbz#1860466
-
 * Mon Jan 18 2021 Tomas Orsava <torsava@redhat.com> - 5.3.1-6
 - Add PyYAML to the python39 module in RHEL8
 - Resolves: rhbz#1877430
